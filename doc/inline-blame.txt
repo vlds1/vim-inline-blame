@@ -1,0 +1,103 @@
+*inline-blame.txt*  Git blame for the current line as virtual text
+
+Author:  vlds1 <https://github.com/vlds1/vim-inline-blame>
+License: MIT
+
+==============================================================================
+CONTENTS                                               *inline-blame-contents*
+
+  1. Introduction ........................... |inline-blame-introduction|
+  2. Commands ............................... |inline-blame-commands|
+  3. Options ................................ |inline-blame-options|
+  4. Highlight .............................. |inline-blame-highlight|
+
+==============================================================================
+1. Introduction                           *inline-blame* *inline-blame-introduction*
+
+When the cursor rests on a line, the commit that last changed it shows as
+virtual text after the line: author, date and summary. The text hides in
+Insert and Visual mode. Lines changed since the last commit show "Not
+committed yet".
+
+Requires Vim 9.1+ and git. Not for Neovim; gitsigns.nvim does the same there.
+
+`git blame --porcelain --contents -` runs as a background job for the whole
+file and gets the buffer's text, so line numbers match unsaved changes. The
+result is kept per buffer until the text changes or HEAD moves (commit,
+checkout, pull), which is checked through file times in the git directory,
+without running git. Moving the cursor only reads the cache.
+
+==============================================================================
+2. Commands                                            *inline-blame-commands*
+
+                                                          *:InlineBlameToggle*
+:InlineBlameToggle	Turn the text off, or on again.
+
+                                                         *:InlineBlameEnable*
+:InlineBlameEnable	Turn the text on.
+
+                                                        *:InlineBlameDisable*
+:InlineBlameDisable	Turn the text off.
+
+There are no default mappings. Example: >
+	nnoremap <Leader>gb <Cmd>InlineBlameToggle<CR>
+<
+==============================================================================
+3. Options                                              *inline-blame-options*
+
+                                                      *g:inline_blame_enabled*
+g:inline_blame_enabled
+	0 starts with the text off. The commands above change it.
+	Default: 1
+
+                                                        *g:inline_blame_delay*
+g:inline_blame_delay
+	Milliseconds the cursor rests on a line before the text shows.
+	Default: 500
+
+                                                       *g:inline_blame_format*
+g:inline_blame_format
+	The text, with these fields:
+		<commit-short>	  first 7 characters of the commit id
+		<commit-long>	  the full commit id
+		<author>	  author name, or |g:inline_blame_you|
+		<author-mail>	  author email
+		<author-time>	  author date, see |g:inline_blame_date_format|
+		<committer>	  committer name
+		<committer-mail>  committer email
+		<committer-time>  commit date
+		<summary>	  first line of the commit message
+	Default: '<author>, <author-time> • <summary>'
+
+                                                  *g:inline_blame_date_format*
+g:inline_blame_date_format
+	Empty for relative dates ("3 days ago"), or a |strftime()| format,
+	such as '%Y-%m-%d'.
+	Default: ''
+
+                                                          *g:inline_blame_you*
+g:inline_blame_you
+	Shown instead of the author name on your own commits: those whose
+	author email equals `git config user.email` of the repository. Empty
+	shows your name.
+	Default: 'You'
+
+                                                  *g:inline_blame_uncommitted*
+g:inline_blame_uncommitted
+	Shown on lines not committed yet. Empty shows nothing.
+	Default: 'Not committed yet'
+
+                                                      *g:inline_blame_padding*
+g:inline_blame_padding
+	Spaces between the line and the text.
+	Default: 4
+
+==============================================================================
+4. Highlight                                          *inline-blame-highlight*
+
+	*hl-InlineBlame*	the text; links to |hl-Comment|
+
+Example: >
+	highlight InlineBlame guifg=#665c54 ctermfg=241
+<
+ vim:tw=78:ts=8:noet:ft=help:norl:

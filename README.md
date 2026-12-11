@@ -21,7 +21,7 @@ Native packages:
 
 ```sh
 git clone https://github.com/vlds1/vim-inline-blame ~/.vim/pack/plugins/start/vim-inline-blame
-vim -u NONE -c 'packloadall | helptags ALL' -c q
+vim -u NONE -N -c 'packloadall | helptags ALL' -c q
 ```
 
 ## Usage
